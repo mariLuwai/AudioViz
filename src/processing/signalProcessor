@@ -1,0 +1,41 @@
+# processing/signal_processor.py
+
+import numpy as np
+
+
+class SignalProcessor:
+
+    def __init__(self, rate, chunk):
+
+        self.rate = rate
+        self.chunk = chunk
+
+        self.window = np.hanning(chunk)
+
+    def process(self, audio_data):
+
+        # normalização
+        audio_data = audio_data / 32768.0
+
+        # aplica janela
+        windowed = audio_data * self.window
+
+        # FFT
+        # rfft n possui redundância
+        fft_data = np.fft.rfft(windowed)
+
+        # magnitude
+        magnitude = np.abs(fft_data)
+
+        # converte para dB
+        magnitude_db = 20 * np.log10(
+            magnitude + 1e-10
+        )
+
+        # eixo das frequências
+        frequencies = np.fft.rfftfreq(
+            self.chunk,
+            d=1/self.rate
+        )
+
+        return frequencies, magnitude_db

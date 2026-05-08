@@ -1,0 +1,32 @@
+___________________________________________________
+ETL
+____________________________________________________
+
+- E:
+ tempo real (n sei)
+ áudio (.wav)
+    - série temporal 
+
+- T:
+ pipeline de filtros (como os filtros modificam o sinal? o que é cada filtro e sua função?)*
+    - como os parâmetros serão definidos? por enquanto, num tipo json
+    - definir quais filtros serão utilizados (estrutura de biblioteca por enquanto com apenas uma classe)
+    - no caso do tempo real, pensar na latência do processamento para o retorno do áudio filtrado
+ detector de notas músicas (dicionário com frequências de cada nota Maior para reconhecimento ao longo do áudio)*
+
+- L:
+ pipeline: salva todas as etapas ou apenas a última etapa de processamento, à escolha do usuário.
+ detector: salva uma string ou um arquivo texto com as notas com razão ainda indefinida.
+
+- core:
+ pipeline:
+    - de forma assíncrona, será ativada por uma linha de comando com as informações dos filtros a serem aplicados e forma de apresentação*
+    - de forma síncrona, também será ativado pela linha de comando, porém terá a confirmação de cada etapa seguinte pelo usuário no terminal
+ detector: 
+    - de forma assíncrona, será ativado por uma linha de comando com as informações dos 
+
+Display:
+ pipeline: gráficos com todas as etapas de processamento ou apenas o final, à escolha do usuário
+    - no caso do tempo real, mostrar o gráfico de cada processamento individualmente.
+ detector: percorrer o áudio e mostrar as notas detectadas abaixo do gráfico
+    - no caso do tempo real, a interface pode ser diferente
